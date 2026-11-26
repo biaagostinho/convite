@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5b800">
+
+    <title>Maria Eduarda & Luiz | Nosso Casamento</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CANVAS DE BRILHOS DOURADOS / AMARELOS CAINDO -->
+    <canvas id="sparklesCanvas"></canvas>
+
+    <!-- FLORES AMARELAS FLUTUANTES DE FUNDO (3D PARALLAX) -->
+    <div class="ambient-flowers" aria-hidden="true">
+        <svg class="yellow-flower yf-1" viewBox="0 0 100 100">
+            <g transform="translate(50,50)">
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFD000" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFBE0B" transform="rotate(30)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFD000" transform="rotate(60)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFBE0B" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFD000" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFBE0B" transform="rotate(150)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFD000" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFBE0B" transform="rotate(210)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFD000" transform="rotate(240)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFBE0B" transform="rotate(270)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFD000" transform="rotate(300)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFBE0B" transform="rotate(330)"/>
+                <circle cx="0" cy="0" r="14" fill="#5C3A21"/>
+                <circle cx="0" cy="0" r="9" fill="#3D2412"/>
+            </g>
+        </svg>
+
+        <svg class="yellow-flower yf-2" viewBox="0 0 100 100">
+            <g transform="translate(50,50)">
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFE033" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFC300" transform="rotate(30)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFE033" transform="rotate(60)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFC300" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFE033" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFC300" transform="rotate(150)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFE033" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFC300" transform="rotate(210)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFE033" transform="rotate(240)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFC300" transform="rotate(270)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFE033" transform="rotate(300)"/>
+                <ellipse cx="0" cy="-28" rx="9" ry="20" fill="#FFC300" transform="rotate(330)"/>
+                <circle cx="0" cy="0" r="14" fill="#5C3A21"/>
+                <circle cx="0" cy="0" r="9" fill="#3D2412"/>
+            </g>
+        </svg>
+
+        <svg class="yellow-flower yf-3" viewBox="0 0 100 100">
+            <g transform="translate(50,50)">
+                <ellipse cx="0" cy="-26" rx="10" ry="18" fill="#FFD60A" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-26" rx="10" ry="18" fill="#FFC300" transform="rotate(45)"/>
+                <ellipse cx="0" cy="-26" rx="10" ry="18" fill="#FFD60A" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-26" rx="10" ry="18" fill="#FFC300" transform="rotate(135)"/>
+                <ellipse cx="0" cy="-26" rx="10" ry="18" fill="#FFD60A" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-26" rx="10" ry="18" fill="#FFC300" transform="rotate(225)"/>
+                <ellipse cx="0" cy="-26" rx="10" ry="18" fill="#FFD60A" transform="rotate(270)"/>
+                <ellipse cx="0" cy="-26" rx="10" ry="18" fill="#FFC300" transform="rotate(315)"/>
+                <circle cx="0" cy="0" r="13" fill="#6B4423"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ABERTURA DO CONVITE 3D -->
+    <section class="opening-screen" id="openingScreen">
+
+        <p class="opening-subtitle">
+            Um convite especial para pessoas especiais
+        </p>
+
+        <div class="envelope-stage">
+            <div class="envelope-container" id="envelopeContainer">
+
+                <div class="envelope" id="envelope3d">
+
+                    <div class="envelope-back"></div>
+
+                    <!-- CARTINHA QUE SOBE E CENTRALIZA NA TELA -->
+                    <div class="invitation-letter" id="invitationLetter">
+                        <div class="letter-glow"></div>
+                        <div class="letter-content">
+                            <span class="letter-top">COM CARINHO</span>
+
+                            <h2>Maria Eduarda</h2>
+
+                            <span class="letter-and">&</span>
+
+                            <h2>Luiz</h2>
+
+                            <div class="letter-line"></div>
+
+                            <p>Uma nova história está prestes a começar...</p>
+
+                            <!-- Flor Amarela SVG -->
+                            <svg class="inline-yellow-flower" viewBox="0 0 100 100" aria-hidden="true">
+                                <g transform="translate(50,50)">
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD000" transform="rotate(0)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(30)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD000" transform="rotate(60)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(90)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD000" transform="rotate(120)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(150)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD000" transform="rotate(180)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(210)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD000" transform="rotate(240)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(270)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD000" transform="rotate(300)"/>
+                                    <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(330)"/>
+                                    <circle cx="0" cy="0" r="13" fill="#5C3A21"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- ABAS DO ENVELOPE -->
+                    <div class="envelope-left"></div>
+                    <div class="envelope-right"></div>
+                    <div class="envelope-bottom"></div>
+                    <div class="envelope-top" id="envelopeTop"></div>
+
+                    <!-- LACRE DOURADO/AMARELO 3D -->
+                    <button class="wax-seal" id="openInvitation" aria-label="Abrir convite">
+                        <span class="seal-ring"></span>
+                        M <em>&</em> L
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        <p class="open-hint" id="openHint">
+            Toque no lacre amarelo para abrir
+        </p>
+
+        <div class="opening-bottom">
+            <span>27 . 02 . 2027</span>
+        </div>
+
+    </section>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="mainContent">
+
+        <!-- CAPA -->
+        <section class="hero" id="inicio">
+
+            <div class="hero-background" id="heroBg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-sunlight"></div>
+
+            <div class="hero-content tilt-3d" data-tilt-max="6">
+
+                <span class="hero-small">O INÍCIO DE UMA NOVA HISTÓRIA</span>
+
+                <h1>
+                    Maria Eduarda
+                    <span>&</span>
+                    Luiz
+                </h1>
+
+                <div class="hero-divider">
+                    <span></span>
+                    <svg class="inline-yellow-flower" viewBox="0 0 100 100" aria-hidden="true">
+                        <g transform="translate(50,50)">
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD60A" transform="rotate(0)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(30)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD60A" transform="rotate(60)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(90)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD60A" transform="rotate(120)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(150)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD60A" transform="rotate(180)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(210)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD60A" transform="rotate(240)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(270)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFD60A" transform="rotate(300)"/>
+                            <ellipse cx="0" cy="-26" rx="9" ry="19" fill="#FFAA00" transform="rotate(330)"/>
+                            <circle cx="0" cy="0" r="13" fill="#5C3A21"/>
+                        </g>
+                    </svg>
+                    <span></span>
+                </div>
+
+                <p>27 de fevereiro de 2027</p>
+
+                <span class="hero-time">Às 16 horas</span>
+
+                <a href="#mensagem" class="scroll-button">
+                    Descubra nosso convite
+                    <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="hero-bottom">
+                COM AMOR, MARIA EDUARDA & LUIZ
+            </div>
+
+        </section>
+
+
+        <!-- MENSAGEM DOS NOIVOS -->
+        <section class="message-section section-padding" id="mensagem">
+
+            <div class="glass-card-3d tilt-3d" data-tilt-max="5">
+                <div class="section-flower">
+                    <svg class="yellow-flower-badge" viewBox="0 0 100 100" aria-hidden="true">
+                        <g transform="translate(50,50)">
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(0)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(30)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(60)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(90)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(120)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(150)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(180)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(210)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(240)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(270)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(300)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(330)"/>
+                            <circle cx="0" cy="0" r="14" fill="#5C3A21"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <span class="eyebrow">UM DIA PARA GUARDAR NO CORAÇÃO</span>
+
+                <h2>
+                    Nossa felicidade será ainda maior
+                    <span>com você ao nosso lado!</span>
+                </h2>
+
+                <div class="gold-divider">
+                    <span></span>
+                    ✦
+                    <span></span>
+                </div>
+
+                <div class="message-text">
+                    <p>
+                        Nosso coração não cabe de tanta felicidade! E nada seria
+                        igual sem vocês conosco nesse dia que tanto sonhamos.
+                    </p>
+
+                    <p>
+                        Esse é o primeiro passo da nossa nova história, que só
+                        fica completa com quem amamos e esteve presente na nossa
+                        caminhada até hoje. Queremos celebrar cada segundo,
+                        cada lágrima de felicidade e cada abraço bem apertado.
+                    </p>
+                </div>
+
+                <div class="message-signature">
+                    Com carinho,
+                    <span>Maria Eduarda & Luiz</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FOTO COM PROFUNDIDADE 3D -->
+        <section class="photo-section">
+
+            <div class="photo-frame tilt-3d" data-tilt-max="8">
+                <div class="photo-inner-depth">
+                    <img src="foto2.png" alt="Foto especial de Maria Eduarda e Luiz">
+                    <div class="photo-shine"></div>
+                </div>
+                <div class="photo-caption">
+                    <span>Dois corações, uma só história</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DATA E CONTAGEM REGRESSIVA -->
+        <section class="date-section section-padding" id="data">
+
+            <span class="eyebrow">ESTÁ CHEGANDO O GRANDE DIA</span>
+
+            <h2>Vamos celebrar o amor!</h2>
+
+            <div class="date-display tilt-3d" data-tilt-max="6">
+                <span class="date-day">27</span>
+
+                <div class="date-month-year">
+                    <span>FEVEREIRO</span>
+                    <strong>2027</strong>
+                </div>
+            </div>
+
+            <p class="date-time">Sábado, às 16 horas</p>
+
+            <div class="countdown" id="countdown">
+
+                <div class="countdown-item tilt-3d" data-tilt-max="10">
+                    <strong id="days">00</strong>
+                    <span>DIAS</span>
+                </div>
+
+                <div class="countdown-item tilt-3d" data-tilt-max="10">
+                    <strong id="hours">00</strong>
+                    <span>HORAS</span>
+                </div>
+
+                <div class="countdown-item tilt-3d" data-tilt-max="10">
+                    <strong id="minutes">00</strong>
+                    <span>MINUTOS</span>
+                </div>
+
+                <div class="countdown-item tilt-3d" data-tilt-max="10">
+                    <strong id="seconds">00</strong>
+                    <span>SEGUNDOS</span>
+                </div>
+
+            </div>
+
+            <div class="date-decoration">
+                <svg class="yellow-flower-badge" viewBox="0 0 100 100" aria-hidden="true">
+                    <g transform="translate(50,50)">
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(0)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(30)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(60)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(90)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(120)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(150)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(180)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(210)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(240)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(270)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(300)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(330)"/>
+                        <circle cx="0" cy="0" r="14" fill="#5C3A21"/>
+                    </g>
+                </svg>
+            </div>
+
+        </section>
+
+
+        <!-- LOCALIZAÇÃO -->
+        <section class="location-section section-padding" id="localizacao">
+
+            <span class="eyebrow">ESPERAMOS POR VOCÊ</span>
+
+            <h2>Onde será nossa celebração?</h2>
+
+            <p>
+                Preparamos tudo com muito carinho para receber você
+                nesse dia tão especial.
+            </p>
+
+            <div class="location-card tilt-3d" data-tilt-max="7">
+
+                <div class="location-icon">⌖</div>
+
+                <h3>Local da cerimônia</h3>
+
+                <p>27 de fevereiro de 2027</p>
+                <p>Às 16 horas</p>
+
+                <a
+                    href="https://www.google.com/maps/place/22%C2%B052'43.7%22S+45%C2%B031'58.3%22W/@-22.8787937,-45.5354385,724m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d-22.8787937!4d-45.5328636?hl=pt-BR&entry=ttu"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="location-button"
+                >
+                    Abrir localização no mapa
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- LISTA DE PRESENTES -->
+        <section class="gifts-section section-padding" id="presentes">
+
+            <div class="glass-card-3d tilt-3d" data-tilt-max="5">
+                <div class="gift-flower">
+                    <svg class="yellow-flower-badge" viewBox="0 0 100 100" aria-hidden="true">
+                        <g transform="translate(50,50)">
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(0)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(30)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(60)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(90)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(120)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(150)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(180)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(210)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(240)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(270)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(300)"/>
+                            <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(330)"/>
+                            <circle cx="0" cy="0" r="14" fill="#5C3A21"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <span class="eyebrow">UM CARINHO PARA NOSSA NOVA HISTÓRIA</span>
+
+                <h2>Lista de presentes</h2>
+
+                <p>
+                    Sua presença já é o nosso maior presente!
+                    Mas, se desejar nos presentear, preparamos uma lista
+                    com muito carinho.
+                </p>
+
+                <a
+                    href="https://app.mywishlist.co/mariaeduarda-bfux/lista-de-presentes-duda-luiz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gift-button"
+                >
+                    Acessar lista de presentes
+                    <span>↗</span>
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- CONFIRMAÇÃO DE PRESENÇA -->
+        <section class="rsvp-section section-padding" id="confirmacao">
+
+            <span class="eyebrow">SUA PRESENÇA É MUITO IMPORTANTE</span>
+
+            <h2>Você vem celebrar com a gente?</h2>
+
+            <p>
+                Para organizarmos tudo com carinho,
+                confirme sua presença pelo formulário abaixo.
+            </p>
+
+            <form id="rsvpForm" class="tilt-3d" data-tilt-max="4">
+
+                <div class="form-group">
+                    <label for="guestName">Seu nome completo</label>
+
+                    <input
+                        type="text"
+                        id="guestName"
+                        placeholder="Digite seu nome"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="guestAttendance">Você poderá comparecer?</label>
+
+                    <select id="guestAttendance" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="Sim, estarei presente!">Sim, estarei presente!</option>
+                        <option value="Infelizmente não poderei comparecer.">Infelizmente não poderei comparecer.</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="guestMessage">Mensagem para os noivos (opcional)</label>
+
+                    <textarea
+                        id="guestMessage"
+                        rows="3"
+                        placeholder="Deixe uma mensagem especial..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="rsvp-button">
+                    Enviar confirmação
+                    <span>↗</span>
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+        <footer class="footer">
+
+            <div class="footer-flower">
+                <svg class="yellow-flower-badge" viewBox="0 0 100 100" aria-hidden="true">
+                    <g transform="translate(50,50)">
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(0)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(30)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(60)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(90)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(120)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(150)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(180)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(210)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(240)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(270)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFD000" transform="rotate(300)"/>
+                        <ellipse cx="0" cy="-27" rx="9" ry="20" fill="#FFB703" transform="rotate(330)"/>
+                        <circle cx="0" cy="0" r="14" fill="#5C3A21"/>
+                    </g>
+                </svg>
+            </div>
+
+            <p>O amor nos trouxe até aqui.</p>
+
+            <h2>Maria Eduarda <span>&</span> Luiz</h2>
+
+            <span class="footer-date">27 . 02 . 2027</span>
+
+            <div class="footer-divider"></div>
+
+            <small>FEITO COM AMOR PARA UM DIA INESQUECÍVEL</small>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+CONVITE DE CASAMENTO — MARIA EDUARDA & LUIZ
+
+1. Mantenha index.html, style.css e script.js na mesma pasta.
+2. Adicione as fotos nessa mesma pasta com estes nomes exatos:
+   foto1.png
+   foto2.png
+3. Abra index.html no navegador.
+
+O site não tem programação/cronograma do evento nem seção de registros.
+Inclui abertura de envelope, texto do convite, data e contagem regressiva,
+fotos, localização, lista de presentes “Em breve” e confirmação pelo WhatsApp.
